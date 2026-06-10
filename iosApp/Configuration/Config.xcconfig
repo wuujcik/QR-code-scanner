@@ -1,0 +1,10 @@
+TEAM_ID=
+
+PRODUCT_NAME=QRCodeScanner
+PRODUCT_BUNDLE_IDENTIFIER=com.wuujcik.qrcodescanner.QRCodeScanner$(TEAM_ID)
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0
+
+// SQLDelight's native driver (in the static Shared framework) needs the system sqlite3
+OTHER_LDFLAGS=$(inherited) -lsqlite3

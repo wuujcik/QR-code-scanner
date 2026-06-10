@@ -1,0 +1,29 @@
+CREATE TABLE lastScan (
+    id INTEGER PRIMARY KEY,
+    content TEXT NOT NULL,
+    createdAt INTEGER NOT NULL
+);
+
+CREATE TABLE history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    content TEXT NOT NULL,
+    createdAt INTEGER NOT NULL
+);
+
+selectLastScan:
+SELECT * FROM lastScan WHERE id = 0;
+
+upsertLastScan:
+INSERT OR REPLACE INTO lastScan(id, content, createdAt) VALUES (0, :content, :createdAt);
+
+clearLastScan:
+DELETE FROM lastScan;
+
+selectHistory:
+SELECT * FROM history ORDER BY createdAt DESC, id DESC;
+
+insertHistory:
+INSERT INTO history(content, createdAt) VALUES (:content, :createdAt);
+
+deleteHistoryItem:
+DELETE FROM history WHERE id = :id;
